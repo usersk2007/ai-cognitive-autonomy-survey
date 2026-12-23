@@ -318,7 +318,7 @@ renderItems('bItems', bIds, bTextMap, 'Q');
 function goStep(n){
   if(n===1 && !validateConsent()) return;
   if(n===2 && !validateDemo()) return;
-  if(n===3 && !validateAll()) return;
+  if(n===3 && !validateSectionA()) return;
   const steps=['step0','step1','step2','step3','step4'];
   steps.forEach((s,i)=>{
     const el=document.getElementById(s);
@@ -340,10 +340,13 @@ function validateDemo(){
   if(!document.getElementById('aifreq').value){ toast('Please select your daily AI tool usage frequency.','error'); return false; }
   return true;
 }
-function validateAll(){
+function validateSectionA(){
   const missingA = aIds.filter(id=>!answers[id]);
-  const missingB = bIds.filter(id=>!answers[id]);
   if(missingA.length){ toast('Please answer all Section A items ('+missingA.length+' remaining).','error'); return false; }
+  return true;
+}
+function validateSectionB(){
+  const missingB = bIds.filter(id=>!answers[id]);
   if(missingB.length){ toast('Please answer all Section B items ('+missingB.length+' remaining).','error'); return false; }
   return true;
 }
@@ -378,8 +381,7 @@ function computeScores(){
 }
 
 function submitSurvey(){
-  const missingB = bIds.filter(id=>!answers[id]);
-  if(missingB.length){ toast('Please answer all Section B items before submitting ('+missingB.length+' remaining).','error'); return; }
+  if(!validateSectionB()) return;
   const s = computeScores();
   const row = {
     Timestamp: new Date().toISOString(),
