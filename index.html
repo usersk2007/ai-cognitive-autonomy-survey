@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-Based Cognitive Offloading & Cognitive Autonomy Survey</title>
+<title>Research Survey - Undergraduate Student Study</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
-  --bg:#0f172a;--panel:rgba(15,23,42,0.78);--panel2:rgba(30,41,59,0.65);--accent:#6366f1;--accent2:#a855f7;--cyan:#22d3ee;--pink:#f472b6;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--text:#f8fafc;--muted:#94a3b8;--border:rgba(255,255,255,0.12);
+  --bg:#0f172a;--panel:rgba(15,23,42,0.78);--panel2:rgba(30,41,59,0.65);--accent:#6366f1;--accent2:#a855f7;--cyan:#22d3ee;--pink:#f472b6;--green:#10b981;--red:#ef4444;--text:#f8fafc;--muted:#94a3b8;--border:rgba(255,255,255,0.12);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -35,7 +35,7 @@ pointer-events:none;
 .hero{background:linear-gradient(135deg,rgba(99,102,241,0.16),rgba(168,85,247,0.12));border:1px solid var(--border);border-radius:28px;padding:34px 30px;margin-bottom:24px;backdrop-filter:blur(16px);position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.35)}
 .hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--cyan),var(--pink))}
 .hero .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(99,102,241,0.2);color:#c7d2fe;font-size:0.78rem;margin-bottom:14px;border:1px solid rgba(99,102,241,0.35)}
-.hero h1{font-size:1.75rem;line-height:1.25;background:linear-gradient(90deg,#fff,#a5b4fc,#c084fc,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.hero h1{font-size:1.55rem;line-height:1.3;background:linear-gradient(90deg,#fff,#a5b4fc,#c084fc,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
 .hero p.sub{color:#cbd5e1;font-weight:600;font-size:0.95rem;margin-bottom:8px}
 .hero p.desc{color:var(--muted);font-size:0.92rem;line-height:1.6}
 .progress-wrap{background:rgba(30,41,59,0.5);border-radius:999px;height:10px;overflow:hidden;margin-bottom:10px;border:1px solid var(--border)}
@@ -59,12 +59,12 @@ pointer-events:none;
 .radio-group label,.checkbox-group label{display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px 18px;border-radius:14px;border:1px solid var(--border);background:rgba(15,23,42,0.35);color:var(--text);font-size:0.93rem;font-weight:500;transition:all 0.2s}
 .radio-group label:hover,.checkbox-group label:hover{border-color:var(--accent);background:rgba(99,102,241,0.15);transform:translateX(4px)}
 .radio-group input,.checkbox-group input{accent-color:var(--accent);width:19px;height:19px;flex-shrink:0}
-.scale-item{background:rgba(15,23,42,0.45);border:1px solid var(--border);border-radius:18px;padding:22px 24px;margin-bottom:18px;transition:all 0.25s;position:relative;overflow:hidden}
-.scale-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,0.06),rgba(168,85,247,0.04));opacity:0;transition:opacity 0.2s}
-.scale-item:hover{border-color:rgba(99,102,241,0.5);transform:translateY(-2px) scale(1.005);box-shadow:0 12px 32px rgba(0,0,0,0.25)}
-.scale-item:hover::before{opacity:1}
-.scale-item .qnum{color:var(--accent2);font-size:0.78rem;font-weight:800;margin-bottom:10px;letter-spacing:0.5px}
-.scale-item .qtext{font-size:1rem;line-height:1.7;margin-bottom:18px;color:#e2e8f0;font-weight:500}
+.item-card{background:rgba(15,23,42,0.45);border:1px solid var(--border);border-radius:18px;padding:22px 24px;margin-bottom:18px;transition:all 0.25s;position:relative;overflow:hidden}
+.item-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,0.06),rgba(168,85,247,0.04));opacity:0;transition:opacity 0.2s}
+.item-card:hover{border-color:rgba(99,102,241,0.5);transform:translateY(-2px) scale(1.005);box-shadow:0 12px 32px rgba(0,0,0,0.25)}
+.item-card:hover::before{opacity:1}
+.item-card .qnum{color:var(--accent2);font-size:0.78rem;font-weight:800;margin-bottom:10px;letter-spacing:0.5px}
+.item-card .qtext{font-size:1rem;line-height:1.7;margin-bottom:18px;color:#e2e8f0;font-weight:500}
 .scale-options{display:flex;gap:10px;flex-wrap:wrap}
 .scale-options button{flex:1;min-width:64px;padding:13px 8px;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,0.5);color:var(--muted);font-size:0.82rem;cursor:pointer;transition:all 0.2s;text-align:center;position:relative;overflow:hidden}
 .scale-options button:hover{border-color:var(--accent);color:var(--text);background:rgba(99,102,241,0.12)}
@@ -94,10 +94,6 @@ pointer-events:none;
 @keyframes pop{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}
 .modal-box h2{margin-bottom:10px;background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .modal-box p{color:var(--muted);margin-bottom:24px;line-height:1.7}
-.score-card{background:rgba(15,23,42,0.5);border-radius:20px;padding:22px;margin:16px 0;text-align:left;border:1px solid var(--border)}
-.score-card .label{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px}
-.score-card .value{font-size:1.7rem;font-weight:800;color:var(--accent2);margin-top:6px}
-.score-card .band{font-size:0.85rem;color:var(--cyan);margin-top:4px}
 .dash-table{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:0.85rem;margin-top:14px}
 .dash-table th,.dash-table td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left}
 .dash-table th{color:var(--accent2);font-weight:800;background:rgba(15,23,42,0.4);position:sticky;top:0;z-index:2}
@@ -108,11 +104,11 @@ pointer-events:none;
 .researcher-btn:hover{color:var(--text);border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
 footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;padding-top:24px;border-top:1px solid var(--border);letter-spacing:0.3px}
 @media(max-width:640px){
-  .hero h1{font-size:1.35rem}
+  .hero h1{font-size:1.25rem}
   .scale-options{gap:8px}
   .scale-options button{min-width:56px;padding:10px 6px;font-size:0.78rem}
   .scale-options button .num{font-size:1rem}
-  .scale-item{padding:18px 20px;margin-bottom:14px}
+  .item-card{padding:18px 20px;margin-bottom:14px}
   .modal-box{padding:26px}
   .btn-row{flex-direction:column}
   .container{padding:16px 12px 80px}
@@ -127,19 +123,19 @@ footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;pa
   <div class="hero fade-in">
     <span class="badge"><i class="fa-solid fa-graduation-cap"></i> Research Survey</span>
     <h1>Relationship between Patterns of AI-Based Cognitive Offloading and Cognitive Autonomy among Undergraduate Students</h1>
-    <p class="sub">Conducted by SHYAM SUNDAR S.S &mdash; III B.Sc. Psychology, Thiagarajar College, Madurai</p>
-    <p class="desc">Under the guidance of Ms. Padmalakshmi, Department of Psychology. This study examines the relationship between patterns of AI-based cognitive offloading and cognitive autonomy among college students. Estimated time: 8&ndash;10 minutes. Your responses are confidential and used for academic research only.</p>
+    <p class="sub">Conducted by SHYAM SUNDAR S.S - III B.Sc. Psychology, Thiagarajar College, Madurai</p>
+    <p class="desc">Under the guidance of Ms. Padmalakshmi, Department of Psychology. This study is conducted for academic research purposes. Estimated time: 8-10 minutes. Your responses are confidential and used for academic research only.</p>
   </div>
 
   <div class="progress-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
-  <div class="progress-text" id="progressText">Step 0 of 4 &mdash; 0% complete</div>
+  <div class="progress-text" id="progressText">Section 1 of 4 - 0% complete</div>
 
   <!-- STEP 0: CONSENT -->
   <div class="card step-enter" id="step0">
     <div class="card-title"><i class="fa-solid fa-file-shield"></i> Informed Consent</div>
     <div class="card-sub">Please read carefully before proceeding.</div>
     <div class="consent-box" style="background:rgba(15,23,42,0.45);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px;font-size:0.95rem;line-height:1.8;color:#cbd5e1">
-      You are invited to participate in a research study examining the relationship between patterns of AI-based cognitive offloading and cognitive autonomy among undergraduate students. Participation is voluntary, responses are confidential, and data will be used only for academic research. You may withdraw at any time. By checking below, you confirm you are an undergraduate student aged 18&ndash;22 years and consent to participate.
+      You are invited to participate in a research study. Participation is voluntary, responses are confidential, and data will be used only for academic research. You may withdraw at any time. By checking below, you confirm you are an undergraduate student aged 18-22 years and consent to participate.
     </div>
     <div class="checkbox-group">
       <label><input type="checkbox" id="consentCheck"> I have read the information above and I consent to participate in this study. <span class="req">*</span></label>
@@ -182,211 +178,22 @@ footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;pa
     </div>
   </div>
 
-  <!-- STEP 2: AIBCO -->
+  <!-- STEP 2: SECTION A -->
   <div class="card hidden step-enter" id="step2">
-    <div class="card-title"><i class="fa-solid fa-robot"></i> Section A &mdash; AI-Based Cognitive Offloading</div>
-    <div class="card-sub">Answer based on how you typically use AI for academic tasks. Scale: 1 = Strongly Disagree, 5 = Strongly Agree.</div>
-
-    <div class="section-divider"><hr><span>Dependent Offloading</span><hr></div>
-    <div class="scale-item fade-in" style="animation-delay:0.05s">
-      <div class="qnum">AIBCO_1</div>
-      <div class="qtext">When using AI for a task, I prefer to let AI generate the complete answer directly.</div>
-      <div class="scale-options" data-key="AIBCO_1"></div>
-    </div>
-    <div class="scale-item fade-in" style="animation-delay:0.1s">
-      <div class="qnum">AIBCO_2</div>
-      <div class="qtext">I tend to accept AI-generated content without much modification.</div>
-      <div class="scale-options" data-key="AIBCO_2"></div>
-    </div>
-    <div class="scale-item fade-in" style="animation-delay:0.15s">
-      <div class="qnum">AIBCO_3</div>
-      <div class="qtext">I rely on AI to organize my ideas and structure my work.</div>
-      <div class="scale-options" data-key="AIBCO_3"></div>
-    </div>
-    <div class="scale-item fade-in" style="animation-delay:0.2s">
-      <div class="qnum">AIBCO_4</div>
-      <div class="qtext">When AI provides a solution, I usually adopt it as my final answer.</div>
-      <div class="scale-options" data-key="AIBCO_4"></div>
-    </div>
-
-    <div class="section-divider"><hr><span>Autonomous Offloading</span><hr></div>
-    <div class="scale-item fade-in" style="animation-delay:0.25s">
-      <div class="qnum">AIBCO_5</div>
-      <div class="qtext">When using AI for a task, I use AI suggestions as a starting point for my own thinking.</div>
-      <div class="scale-options" data-key="AIBCO_5"></div>
-    </div>
-    <div class="scale-item fade-in" style="animation-delay:0.3s">
-      <div class="qnum">AIBCO_6</div>
-      <div class="qtext">I compare AI-generated content with my own ideas before deciding what to use.</div>
-      <div class="scale-options" data-key="AIBCO_6"></div>
-    </div>
-    <div class="scale-item fade-in" style="animation-delay:0.35s">
-      <div class="qnum">AIBCO_7</div>
-      <div class="qtext">I use AI to explore different perspectives, but I form my own conclusions.</div>
-      <div class="scale-options" data-key="AIBCO_7"></div>
-    </div>
-    <div class="scale-item fade-in" style="animation-delay:0.4s">
-      <div class="qnum">AIBCO_8</div>
-      <div class="qtext">AI helps me think more broadly, but I make the final decisions myself.</div>
-      <div class="scale-options" data-key="AIBCO_8"></div>
-    </div>
-
+    <div class="card-title"><i class="fa-solid fa-robot"></i> Section A</div>
+    <div class="card-sub">Answer based on how you typically use AI for academic tasks. Rate each item from 1 to 5.</div>
+    <div id="aItems"></div>
     <div class="btn-row">
       <button class="btn btn-outline" onclick="goStep(1)"><i class="fa-solid fa-arrow-left"></i> Back</button>
       <button class="btn btn-primary" onclick="goStep(3)">Next <i class="fa-solid fa-arrow-right"></i></button>
     </div>
   </div>
 
-  <!-- STEP 3: CASE -->
+  <!-- STEP 3: SECTION B -->
   <div class="card hidden step-enter" id="step3">
-    <div class="card-title"><i class="fa-solid fa-brain"></i> Section B &mdash; Cognitive Autonomy (CASE Inventory)</div>
-    <div class="card-sub">Scale: 1 = Strongly Disagree, 5 = Strongly Agree. Items marked (R) are reverse-worded; scoring is handled automatically.</div>
-
-    <div class="section-divider"><hr><span>Evaluative Thinking</span><hr></div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_1</div>
-      <div class="qtext">I think about the long-term consequences of my choices before making a final commitment.</div>
-      <div class="scale-options" data-key="CASE_1"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_2</div>
-      <div class="qtext">I carefully look at a problem from multiple angles before trying to resolve it.</div>
-      <div class="scale-options" data-key="CASE_2"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_3</div>
-      <div class="qtext">I like to analyze why things happen rather than simply accepting them at face value.</div>
-      <div class="scale-options" data-key="CASE_3"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_4</div>
-      <div class="qtext">I take time to consider how my academic actions will affect my future career goals.</div>
-      <div class="scale-options" data-key="CASE_4"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_5</div>
-      <div class="qtext">I evaluate the pros and cons of an argument before deciding what to believe.</div>
-      <div class="scale-options" data-key="CASE_5"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_6</div>
-      <div class="qtext">I try to identify the underlying assumptions behind information presented to me in class.</div>
-      <div class="scale-options" data-key="CASE_6"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_7</div>
-      <div class="qtext">I reflect on my past mistakes to improve how I make decisions in the future.</div>
-      <div class="scale-options" data-key="CASE_7"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_8</div>
-      <div class="qtext">I enjoy engaging in complex intellectual discussions that make me rethink my positions.</div>
-      <div class="scale-options" data-key="CASE_8"></div>
-    </div>
-
-    <div class="section-divider"><hr><span>Decision Making</span><hr></div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_9</div>
-      <div class="qtext">I prefer to make important decisions on my own without relying on others to tell me what to do.</div>
-      <div class="scale-options" data-key="CASE_9"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_10</div>
-      <div class="qtext">I take full, personal responsibility for the outcomes of the choices I make.</div>
-      <div class="scale-options" data-key="CASE_10"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_11</div>
-      <div class="qtext">I can confidently make a choice even when faced with confusing or conflicting options.</div>
-      <div class="scale-options" data-key="CASE_11"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_12</div>
-      <div class="qtext">I do not let peer pressure force me into choices that conflict with my logic.</div>
-      <div class="scale-options" data-key="CASE_12"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_13</div>
-      <div class="qtext">I am the primary director of my life decisions, rather than my parents or teachers.</div>
-      <div class="scale-options" data-key="CASE_13"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_14</div>
-      <div class="qtext">I follow through on a tough decision even if it makes me temporarily unpopular.</div>
-      <div class="scale-options" data-key="CASE_14"></div>
-    </div>
-
-    <div class="section-divider"><hr><span>Voicing Opinions</span><hr></div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_15</div>
-      <div class="qtext">I express my true thoughts on a topic even if the rest of the class disagrees with me.</div>
-      <div class="scale-options" data-key="CASE_15"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_16</div>
-      <div class="qtext">I am comfortable speaking up against an authority figure if I believe their logic is flawed.</div>
-      <div class="scale-options" data-key="CASE_16"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_17</div>
-      <div class="qtext">I openly share my unique viewpoints during group projects rather than staying silent.</div>
-      <div class="scale-options" data-key="CASE_17"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_18</div>
-      <div class="qtext">I feel confident defending my intellectual positions using facts and sound arguments.</div>
-      <div class="scale-options" data-key="CASE_18"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_19</div>
-      <div class="qtext">I would rather voice a controversial truth than maintain an easy, false agreement with peers.</div>
-      <div class="scale-options" data-key="CASE_19"></div>
-    </div>
-
-    <div class="section-divider"><hr><span>Comparative Validation <span style="font-size:0.7rem;color:var(--red);margin-left:6px">(Reverse-scored)</span></span><hr></div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_20 (R)</div>
-      <div class="qtext">I feel insecure about my opinions until I check to see if the majority agrees with me.</div>
-      <div class="scale-options" data-key="CASE_20"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_21 (R)</div>
-      <div class="qtext">I change my stated views on an academic topic if I see that my professor thinks differently.</div>
-      <div class="scale-options" data-key="CASE_21"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_22 (R)</div>
-      <div class="qtext">I find it hard to maintain an opinion if my friends mock or question my logic.</div>
-      <div class="scale-options" data-key="CASE_22"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_23 (R)</div>
-      <div class="qtext">I constantly look for immediate approval from others to confirm that my reasoning is correct.</div>
-      <div class="scale-options" data-key="CASE_23"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_24 (R)</div>
-      <div class="qtext">I drop my unique ideas during group assignments if the team does not immediately embrace them.</div>
-      <div class="scale-options" data-key="CASE_24"></div>
-    </div>
-
-    <div class="section-divider"><hr><span>Self-Assessing</span><hr></div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_25</div>
-      <div class="qtext">I can accurately evaluate my own work strengths and weaknesses without needing external validation.</div>
-      <div class="scale-options" data-key="CASE_25"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_26</div>
-      <div class="qtext">I know when I have performed well on an assignment before receiving a grade.</div>
-      <div class="scale-options" data-key="CASE_26"></div>
-    </div>
-    <div class="scale-item fade-in">
-      <div class="qnum">CASE_27</div>
-      <div class="qtext">I routinely monitor whether my study habits are producing actual, deep learning.</div>
-      <div class="scale-options" data-key="CASE_27"></div>
-    </div>
-
+    <div class="card-title"><i class="fa-solid fa-brain"></i> Section B</div>
+    <div class="card-sub">Rate each item from 1 to 5.</div>
+    <div id="bItems"></div>
     <div class="btn-row">
       <button class="btn btn-outline" onclick="goStep(2)"><i class="fa-solid fa-arrow-left"></i> Back</button>
       <button class="btn btn-primary" onclick="submitSurvey()"><i class="fa-solid fa-check"></i> Submit Survey</button>
@@ -400,7 +207,7 @@ footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;pa
     <p style="color:var(--muted);font-size:0.88rem;margin-top:16px">You may now close this window. Your data has been saved securely in your browser.</p>
   </div>
 
-  <footer>&copy; 2026 Academic Research &mdash; AI &amp; Cognitive Autonomy Study &nbsp;|&nbsp; Confidential &mdash; Academic Research Use Only</footer>
+  <footer>&copy; 2026 Academic Research | Confidential | Academic Research Use Only</footer>
 </div>
 
 <button class="researcher-btn" onclick="openDash()"><i class="fa-solid fa-lock"></i> Researcher</button>
@@ -432,8 +239,8 @@ footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;pa
 </div>
 
 <script>
-const aibcoIds = ['AIBCO_1','AIBCO_2','AIBCO_3','AIBCO_4','AIBCO_5','AIBCO_6','AIBCO_7','AIBCO_8'];
-const caseIds = [
+const aIds = ['AIBCO_1','AIBCO_2','AIBCO_3','AIBCO_4','AIBCO_5','AIBCO_6','AIBCO_7','AIBCO_8'];
+const bIds = [
  'CASE_1','CASE_2','CASE_3','CASE_4','CASE_5','CASE_6','CASE_7','CASE_8',
  'CASE_9','CASE_10','CASE_11','CASE_12','CASE_13','CASE_14',
  'CASE_15','CASE_16','CASE_17','CASE_18','CASE_19',
@@ -444,35 +251,7 @@ const reverseSet = new Set(['CASE_20','CASE_21','CASE_22','CASE_23','CASE_24']);
 
 const answers = {};
 
-function renderScaleItems(container, ids){
-  const el = document.getElementById(container);
-  ids.forEach((id,i)=>{
-    const rev = reverseSet.has(id);
-    const div = document.createElement('div'); div.className='scale-item fade-in';
-    div.style.animationDelay = (i * 0.03) + 's';
-    div.innerHTML = `<div class="qnum">${id}${rev?' (R)':''}</div><div class="qtext">${getText(id)}</div><div class="scale-options" data-key="${id}"></div>`;
-    el.appendChild(div);
-    const opts = div.querySelector('.scale-options');
-    for(let v=1;v<=5;v++){
-      const b = document.createElement('button'); b.type='button';
-      const label = ['','Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'][v];
-      b.innerHTML = `<span class="num">${v}</span><span class="lbl">${label}</span>`;
-      b.setAttribute('aria-label', `${id} score ${v}`);
-      b.onclick = ()=>{ opts.querySelectorAll('button').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); answers[id]=v; };
-      opts.appendChild(b);
-    }
-  });
-}
-function getText(id){
-  const map = {
-'AIBCO_1':'When using AI for a task, I prefer to let AI generate the complete answer directly.',
-'AIBCO_2':'I tend to accept AI-generated content without much modification.',
-'AIBCO_3':'I rely on AI to organize my ideas and structure my work.',
-'AIBCO_4':'When AI provides a solution, I usually adopt it as my final answer.',
-'AIBCO_5':'When using AI for a task, I use AI suggestions as a starting point for my own thinking.',
-'AIBCO_6':'I compare AI-generated content with my own ideas before deciding what to use.',
-'AIBCO_7':'I use AI to explore different perspectives, but I form my own conclusions.',
-'AIBCO_8':'AI helps me think more broadly, but I make the final decisions myself.',
+const bTextMap = {
 'CASE_1':'I think about the long-term consequences of my choices before making a final commitment.',
 'CASE_2':'I carefully look at a problem from multiple angles before trying to resolve it.',
 'CASE_3':'I like to analyze why things happen rather than simply accepting them at face value.',
@@ -500,16 +279,46 @@ function getText(id){
 'CASE_25':'I can accurately evaluate my own work strengths and weaknesses without needing external validation.',
 'CASE_26':'I know when I have performed well on an assignment before receiving a grade.',
 'CASE_27':'I routinely monitor whether my study habits are producing actual, deep learning.'
-  };
-  return map[id]||'';
+};
+
+const aTextMap = {
+'AIBCO_1':'When using AI for a task, I prefer to let AI generate the complete answer directly.',
+'AIBCO_2':'I tend to accept AI-generated content without much modification.',
+'AIBCO_3':'I rely on AI to organize my ideas and structure my work.',
+'AIBCO_4':'When AI provides a solution, I usually adopt it as my final answer.',
+'AIBCO_5':'When using AI for a task, I use AI suggestions as a starting point for my own thinking.',
+'AIBCO_6':'I compare AI-generated content with my own ideas before deciding what to use.',
+'AIBCO_7':'I use AI to explore different perspectives, but I form my own conclusions.',
+'AIBCO_8':'AI helps me think more broadly, but I make the final decisions myself.'
+};
+
+function renderItems(container, ids, textMap, prefix){
+  const el = document.getElementById(container);
+  ids.forEach((id,i)=>{
+    const rev = reverseSet.has(id);
+    const div = document.createElement('div'); div.className='item-card fade-in';
+    div.style.animationDelay = (i * 0.03) + 's';
+    const visibleNum = prefix + (i+1);
+    div.innerHTML = `<div class="qnum">${visibleNum}</div><div class="qtext">${textMap[id]}</div><div class="scale-options" data-key="${id}"></div>`;
+    el.appendChild(div);
+    const opts = div.querySelector('.scale-options');
+    for(let v=1;v<=5;v++){
+      const b = document.createElement('button'); b.type='button';
+      const label = ['','Strongly Disagree','Disagree','Neutral','Agree','Strongly Agree'][v];
+      b.innerHTML = `<span class="num">${v}</span><span class="lbl">${label}</span>`;
+      b.setAttribute('aria-label', visibleNum + ' score ' + v);
+      b.onclick = ()=>{ opts.querySelectorAll('button').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); answers[id]=v; };
+      opts.appendChild(b);
+    }
+  });
 }
-renderScaleItems('aibcoItems', aibcoIds);
-renderScaleItems('caseItems', caseIds);
+renderItems('aItems', aIds, aTextMap, 'Q');
+renderItems('bItems', bIds, bTextMap, 'Q');
 
 function goStep(n){
   if(n===1 && !validateConsent()) return;
   if(n===2 && !validateDemo()) return;
-  if(n===3 && !validateAIB2()) return;
+  if(n===3 && !validateAll()) return;
   const steps=['step0','step1','step2','step3','step4'];
   steps.forEach((s,i)=>{
     const el=document.getElementById(s);
@@ -531,35 +340,34 @@ function validateDemo(){
   if(!document.getElementById('aifreq').value){ toast('Please select your daily AI tool usage frequency.','error'); return false; }
   return true;
 }
-function validateAIB2(){
-  const missingA = aibcoIds.filter(id=>!answers[id]);
-  const missingC = caseIds.filter(id=>!answers[id]);
-  if(missingA.length){ toast(`Please answer all Section A items (${missingA.length} remaining).`,'error'); return false; }
-  if(missingC.length){ toast(`Please answer all Section B items (${missingC.length} remaining).`,'error'); return false; }
+function validateAll(){
+  const missingA = aIds.filter(id=>!answers[id]);
+  const missingB = bIds.filter(id=>!answers[id]);
+  if(missingA.length){ toast('Please answer all Section A items ('+missingA.length+' remaining).','error'); return false; }
+  if(missingB.length){ toast('Please answer all Section B items ('+missingB.length+' remaining).','error'); return false; }
   return true;
 }
 function updateProgress(n){
   const pct = [0,25,50,75,100][n];
   document.getElementById('progressBar').style.width = pct+'%';
-  document.getElementById('progressText').textContent = `Step ${n} of 4 &mdash; ${pct}% complete`;
+  document.getElementById('progressText').textContent = 'Section '+n+' of 4 - '+pct+'% complete';
 }
 
 function computeScores(){
-  const dep = aibcoIds.slice(0,4).map(id=>answers[id]).reduce((a,b)=>a+b,0);
-  const aut = aibcoIds.slice(4,8).map(id=>answers[id]).reduce((a,b)=>a+b,0);
-  const aibcoTotal = dep + aut;
-  const caseRaw = caseIds.map(id=>answers[id]);
-  const caseAdj = caseIds.map(id=> reverseSet.has(id) ? 6-answers[id] : answers[id]);
-  const caseTotal = caseAdj.reduce((a,b)=>a+b,0);
-  let band = 'Low Cognitive Autonomy';
-  if(caseTotal>=100) band='High Cognitive Autonomy';
-  else if(caseTotal>=63) band='Moderate Cognitive Autonomy';
-  return {dep,aut,aibcoTotal,caseRaw,caseAdj,caseTotal,band};
+  const dep = aIds.slice(0,4).map(id=>answers[id]).reduce((a,b)=>a+b,0);
+  const aut = aIds.slice(4,8).map(id=>answers[id]).reduce((a,b)=>a+b,0);
+  const aTotal = dep + aut;
+  const bAdj = bIds.map(id=> reverseSet.has(id) ? 6-answers[id] : answers[id]);
+  const bTotal = bAdj.reduce((a,b)=>a+b,0);
+  let band = 'Low';
+  if(bTotal>=100) band='High';
+  else if(bTotal>=63) band='Moderate';
+  return {dep,aut,aTotal,bTotal,band};
 }
 
 function submitSurvey(){
-  const missingC = caseIds.filter(id=>!answers[id]);
-  if(missingC.length){ toast(`Please answer all Section B items before submitting (${missingC.length} remaining).`,'error'); return; }
+  const missingB = bIds.filter(id=>!answers[id]);
+  if(missingB.length){ toast('Please answer all Section B items before submitting ('+missingB.length+' remaining).','error'); return; }
   const s = computeScores();
   const row = {
     Timestamp: new Date().toISOString(),
@@ -568,22 +376,17 @@ function submitSurvey(){
     Gender: document.querySelector('input[name="gender"]:checked').value,
     Education_Level: document.getElementById('edu').value,
     Daily_AI_Usage: document.getElementById('aifreq').value,
-    AIBCO_Total: s.aibcoTotal,
-    AIBCO_Dependent: s.dep,
-    AIBCO_Autonomous: s.aut,
-    CASE_Total_Adjusted: s.caseTotal,
-    Cognitive_Autonomy_Band: s.band
+    SectionA_Total: s.aTotal,
+    SectionA_Dependent: s.dep,
+    SectionA_Autonomous: s.aut,
+    SectionB_Total_Adjusted: s.bTotal,
+    SectionB_Band: s.band
   };
-  aibcoIds.forEach(id=>{ row[id]=answers[id]; });
-  caseIds.forEach(id=>{ row[id]=answers[id]; row[id+'_adj']= reverseSet.has(id) ? 6-answers[id] : answers[id]; });
+  aIds.forEach((id,i)=>{ row['SectionA_'+(i+1)] = answers[id]; });
+  bIds.forEach((id,i)=>{ row['SectionB_'+(i+1)] = answers[id]; row['SectionB_'+(i+1)+'_adj'] = reverseSet.has(id) ? 6-answers[id] : answers[id]; });
   const data = JSON.parse(localStorage.getItem('surveyData')||'[]');
   data.push(row);
   localStorage.setItem('surveyData', JSON.stringify(data));
-  document.getElementById('resAIBCO').textContent = s.aibcoTotal + ' / 40';
-  document.getElementById('resAIBCODetail').textContent = `Dependent: ${s.dep}/20 &middot; Autonomous: ${s.aut}/20`;
-  document.getElementById('resCASE').textContent = s.caseTotal + ' / 135';
-  document.getElementById('resCASEDetail').textContent = `Adjusted score after reverse-scoring items 20&ndash;24`;
-  document.getElementById('resBand').textContent = s.band;
   goStep(4);
 }
 
@@ -614,9 +417,9 @@ function renderDash(){
   <div style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Live response counter: <strong style="color:var(--accent2)">${data.length}</strong></div>`;
   if(!data.length){ html += '<p style="color:var(--muted)">No responses collected yet.</p>'; }
   else {
-    html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>AIBCO Total</th><th>CASE Total</th><th>Band</th></tr></thead><tbody>`;
+    html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>SectionB Total</th><th>Band</th></tr></thead><tbody>`;
     data.forEach((r,i)=>{
-      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.AIBCO_Total}</td><td>${r.CASE_Total_Adjusted}</td><td>${r.Cognitive_Autonomy_Band}</td></tr>`;
+      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.SectionA_Total}</td><td>${r.SectionB_Total_Adjusted}</td><td>${r.SectionB_Band}</td></tr>`;
     });
     html += '</tbody></table></div>';
   }
@@ -628,7 +431,7 @@ function downloadXLSX(){
   const ws = XLSX.utils.json_to_sheet(data);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Responses');
-  XLSX.writeFile(wb, 'AI_Cognitive_Autonomy_Responses.xlsx');
+  XLSX.writeFile(wb, 'Research_Survey_Responses.xlsx');
   toast('Excel file downloaded.','success');
 }
 function downloadCSV(){
@@ -637,7 +440,7 @@ function downloadCSV(){
   const ws = XLSX.utils.json_to_sheet(data);
   const csv = XLSX.utils.sheet_to_csv(ws);
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='AI_Cognitive_Autonomy_Responses.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='Research_Survey_Responses.csv'; a.click();
   URL.revokeObjectURL(a.href);
   toast('CSV file downloaded.','success');
 }
