@@ -133,6 +133,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px;padd
   <div class="card hidden" id="step1">
     <div class="card-title"><i class="fa-solid fa-user"></i> Demographics</div>
     <div class="card-sub">Basic information about you.</div>
+    <div class="field"><label>Your Initials / Name <span class="req">*</span></label><input type="text" id="name" placeholder="e.g., S.S. Shyam Sundar"></div>
     <div class="field"><label>Age <span class="req">*</span></label>
       <select id="age"><option value="">Select age</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option></select>
     </div>
@@ -298,6 +299,7 @@ function validateConsent(){
   return true;
 }
 function validateDemo(){
+  if(!document.getElementById('name').value.trim()){ toast('Please enter your initials or name.','error'); return false; }
   if(!document.getElementById('age').value){ toast('Please select your age.','error'); return false; }
   if(!document.querySelector('input[name="gender"]:checked')){ toast('Please select your gender.','error'); return false; }
   if(!document.getElementById('edu').value){ toast('Please select your education level.','error'); return false; }
@@ -341,6 +343,7 @@ function submitSurvey(){
   const s = computeScores();
   const row = {
     Timestamp: new Date().toISOString(),
+    Name: document.getElementById('name').value.trim(),
     Age: document.getElementById('age').value,
     Gender: document.querySelector('input[name="gender"]:checked').value,
     Education_Level: document.getElementById('edu').value,
@@ -393,9 +396,9 @@ function renderDash(){
   <div style="color:var(--muted);font-size:.85rem;margin-bottom:12px">Live response counter: <strong style="color:var(--accent2)">${data.length}</strong></div>`;
   if(!data.length){ html += '<p style="color:var(--muted)">No responses collected yet.</p>'; }
   else {
-    html += '<div style="overflow:auto;max-height:420px"><table class="dash-table"><thead><tr><th>#</th><th>Timestamp</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>AIBCO</th><th>CASE</th><th>Band</th></tr></thead><tbody>';
+    html += '<div style="overflow:auto;max-height:420px"><table class="dash-table"><thead><tr>                <th>#</th><th>Name</th><th>Timestamp</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>AIBCO</th><th>CASE</th><th>Band</th></tr></thead><tbody>';
     data.forEach((r,i)=>{
-      html += `<tr><td>${i+1}</td><td>${new Date(r.Timestamp).toLocaleString()}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.AIBCO_Total}</td><td>${r.CASE_Total_Adjusted}</td><td>${r.Cognitive_Autonomy_Band}</td></tr>`;
+      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${new Date(r.Timestamp).toLocaleString()}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.AIBCO_Total}</td><td>${r.CASE_Total_Adjusted}</td><td>${r.Cognitive_Autonomy_Band}</td></tr>`;
     });
     html += '</tbody></table></div>';
   }
