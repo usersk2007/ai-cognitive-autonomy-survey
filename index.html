@@ -396,22 +396,7 @@ footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;pa
   <!-- STEP 4: RESULTS -->
   <div class="card hidden step-enter" id="step4">
     <div class="card-title"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Thank You!</div>
-    <div class="card-sub">Your responses have been recorded. Here is your personal summary.</div>
-    <div class="score-card">
-      <div class="label">Section A Score &mdash; AI-Based Cognitive Offloading</div>
-      <div class="value" id="resAIBCO">—</div>
-      <div class="band" id="resAIBCODetail"></div>
-    </div>
-    <div class="score-card">
-      <div class="label">Section B Score &mdash; Cognitive Autonomy (CASE, adjusted)</div>
-      <div class="value" id="resCASE">—</div>
-      <div class="band" id="resCASEDetail"></div>
-    </div>
-    <div class="score-card">
-      <div class="label">Overall Category</div>
-      <div class="value" id="resBand">—</div>
-      <div class="band">Based on adjusted CASE total (range 27&ndash;135)</div>
-    </div>
+    <div class="card-sub">Your responses have been recorded successfully. You may now close this window. Your data has been saved securely.</div>
     <p style="color:var(--muted);font-size:0.88rem;margin-top:16px">You may now close this window. Your data has been saved securely in your browser.</p>
   </div>
 
@@ -612,7 +597,7 @@ function openDash(){ document.getElementById('pinModal').classList.add('show'); 
 function closeDash(){ document.getElementById('dashModal').classList.remove('show'); }
 function checkPin(){
   const pin = document.getElementById('pinInput').value;
-  if(pin==='1234'){
+  if(pin==='3412'){
     document.getElementById('pinModal').classList.remove('show');
     renderDash();
     document.getElementById('dashModal').classList.add('show');
