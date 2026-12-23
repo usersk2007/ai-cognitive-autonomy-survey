@@ -354,15 +354,27 @@ function updateProgress(n){
 }
 
 function computeScores(){
+  // Section A subscale sums
   const dep = aIds.slice(0,4).map(id=>answers[id]).reduce((a,b)=>a+b,0);
   const aut = aIds.slice(4,8).map(id=>answers[id]).reduce((a,b)=>a+b,0);
   const aTotal = dep + aut;
-  const bAdj = bIds.map(id=> reverseSet.has(id) ? 6-answers[id] : answers[id]);
-  const bTotal = bAdj.reduce((a,b)=>a+b,0);
+
+  // Section B subscale sums (raw)
+  const etRaw = bIds.slice(0,8).map(id=>answers[id]).reduce((a,b)=>a+b,0);      // CASE_1..8 Evaluative Thinking
+  const dmRaw = bIds.slice(8,14).map(id=>answers[id]).reduce((a,b)=>a+b,0);      // CASE_9..14 Decision Making
+  const voRaw = bIds.slice(14,19).map(id=>answers[id]).reduce((a,b)=>a+b,0);     // CASE_15..19 Voicing Opinions
+  const cvRaw = bIds.slice(19,24).map(id=>answers[id]).reduce((a,b)=>a+b,0);     // CASE_20..24 Comparative Validation (reverse-scored)
+  const saRaw = bIds.slice(24,27).map(id=>answers[id]).reduce((a,b)=>a+b,0);     // CASE_25..27 Self-Assessing
+
+  // Reverse-score Comparative Validation: 6 - raw for each item, then sum
+  const cvAdj = bIds.slice(19,24).map(id=> 6 - answers[id]).reduce((a,b)=>a+b,0);
+
+  const bTotal = etRaw + dmRaw + voRaw + cvAdj + saRaw;
+
   let band = 'Low';
   if(bTotal>=100) band='High';
   else if(bTotal>=63) band='Moderate';
-  return {dep,aut,aTotal,bTotal,band};
+  return {dep,aut,aTotal,etRaw,dmRaw,voRaw,cvRaw,cvAdj,saRaw,bTotal,band};
 }
 
 function submitSurvey(){
@@ -377,10 +389,16 @@ function submitSurvey(){
     Education_Level: document.getElementById('edu').value,
     Daily_AI_Usage: document.getElementById('aifreq').value,
     SectionA_Total: s.aTotal,
-    SectionA_Dependent: s.dep,
-    SectionA_Autonomous: s.aut,
+    SectionA_Dependent_Sum: s.dep,
+    SectionA_Autonomous_Sum: s.aut,
     SectionB_Total_Adjusted: s.bTotal,
-    SectionB_Band: s.band
+    SectionB_Band: s.band,
+    SectionB_ET_Sum: s.etRaw,
+    SectionB_DM_Sum: s.dmRaw,
+    SectionB_VO_Sum: s.voRaw,
+    SectionB_CV_Sum_Raw: s.cvRaw,
+    SectionB_CV_Sum_Adjusted: s.cvAdj,
+    SectionB_SA_Sum: s.saRaw
   };
   aIds.forEach((id,i)=>{ row['SectionA_'+(i+1)] = answers[id]; });
   bIds.forEach((id,i)=>{ row['SectionB_'+(i+1)] = answers[id]; row['SectionB_'+(i+1)+'_adj'] = reverseSet.has(id) ? 6-answers[id] : answers[id]; });
@@ -417,9 +435,9 @@ function renderDash(){
   <div style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Live response counter: <strong style="color:var(--accent2)">${data.length}</strong></div>`;
   if(!data.length){ html += '<p style="color:var(--muted)">No responses collected yet.</p>'; }
   else {
-    html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>SectionB Total</th><th>Band</th></tr></thead><tbody>`;
+    html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>SectionA Dep</th><th>SectionA Auto</th><th>SectionB Total</th><th>Band</th></tr></thead><tbody>`;
     data.forEach((r,i)=>{
-      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.SectionA_Total}</td><td>${r.SectionB_Total_Adjusted}</td><td>${r.SectionB_Band}</td></tr>`;
+      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.SectionA_Total}</td><td>${r.SectionA_Dependent_Sum}</td><td>${r.SectionA_Autonomous_Sum}</td><td>${r.SectionB_Total_Adjusted}</td><td>${r.SectionB_Band}</td></tr>`;
     });
     html += '</tbody></table></div>';
   }
