@@ -251,6 +251,9 @@ const reverseSet = new Set(['CASE_20','CASE_21','CASE_22','CASE_23','CASE_24']);
 
 const answers = {};
 
+// Clear legacy data storage key for a fresh start
+localStorage.removeItem('surveyData');
+
 const bTextMap = {
 'CASE_1':'I think about the long-term consequences of my choices before making a final commitment.',
 'CASE_2':'I carefully look at a problem from multiple angles before trying to resolve it.',
@@ -391,22 +394,18 @@ function submitSurvey(){
     Education_Level: document.getElementById('edu').value,
     Daily_AI_Usage: document.getElementById('aifreq').value,
     SectionA_Total: s.aTotal,
-    SectionA_Dependent_Sum: s.dep,
-    SectionA_Autonomous_Sum: s.aut,
-    SectionB_Total_Adjusted: s.bTotal,
-    SectionB_Band: s.band,
-    SectionB_ET_Sum: s.etRaw,
-    SectionB_DM_Sum: s.dmRaw,
-    SectionB_VO_Sum: s.voRaw,
-    SectionB_CV_Sum_Raw: s.cvRaw,
-    SectionB_CV_Sum_Adjusted: s.cvAdj,
-    SectionB_SA_Sum: s.saRaw
+    SectionB_B1: s.etRaw,
+    SectionB_B2: s.dmRaw,
+    SectionB_B3: s.voRaw,
+    SectionB_B4: s.cvAdj,
+    SectionB_B5: s.saRaw,
+    SectionB_Total: s.bTotal
   };
   aIds.forEach((id,i)=>{ row['SectionA_'+(i+1)] = answers[id]; });
-  bIds.forEach((id,i)=>{ row['SectionB_'+(i+1)] = answers[id]; row['SectionB_'+(i+1)+'_adj'] = reverseSet.has(id) ? 6-answers[id] : answers[id]; });
-  const data = JSON.parse(localStorage.getItem('surveyData')||'[]');
+  bIds.forEach((id,i)=>{ row['SectionB_'+(i+1)] = answers[id]; });
+  const data = JSON.parse(localStorage.getItem('surveyData_v2')||'[]');
   data.push(row);
-  localStorage.setItem('surveyData', JSON.stringify(data));
+  localStorage.setItem('surveyData_v2', JSON.stringify(data));
   goStep(4);
 }
 
@@ -427,7 +426,7 @@ function checkPin(){
   } else { toast('Incorrect PIN.','error'); }
 }
 function renderDash(){
-  const data = JSON.parse(localStorage.getItem('surveyData')||'[]');
+  const data = JSON.parse(localStorage.getItem('surveyData_v2')||'[]');
   const el = document.getElementById('dashContent');
   let html = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
     <button class="btn btn-success" onclick="downloadXLSX()"><i class="fa-solid fa-file-excel"></i> Download Excel (.xlsx)</button>
@@ -437,16 +436,16 @@ function renderDash(){
   <div style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Live response counter: <strong style="color:var(--accent2)">${data.length}</strong></div>`;
   if(!data.length){ html += '<p style="color:var(--muted)">No responses collected yet.</p>'; }
   else {
-    html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>SectionA Dep</th><th>SectionA Auto</th><th>SectionB Total</th><th>Band</th></tr></thead><tbody>`;
+    html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th><th>SectionB Total</th></tr></thead><tbody>`;
     data.forEach((r,i)=>{
-      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.SectionA_Total}</td><td>${r.SectionA_Dependent_Sum}</td><td>${r.SectionA_Autonomous_Sum}</td><td>${r.SectionB_Total_Adjusted}</td><td>${r.SectionB_Band}</td></tr>`;
+      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.Daily_AI_Usage}</td><td>${r.SectionA_Total}</td><td>${r.SectionB_B1}</td><td>${r.SectionB_B2}</td><td>${r.SectionB_B3}</td><td>${r.SectionB_B4}</td><td>${r.SectionB_B5}</td><td>${r.SectionB_Total}</td></tr>`;
     });
     html += '</tbody></table></div>';
   }
   el.innerHTML = html;
 }
 function downloadXLSX(){
-  const data = JSON.parse(localStorage.getItem('surveyData')||'[]');
+  const data = JSON.parse(localStorage.getItem('surveyData_v2')||'[]');
   if(!data.length){ toast('No responses to download.','error'); return; }
   const ws = XLSX.utils.json_to_sheet(data);
   const wb = XLSX.utils.book_new();
@@ -455,7 +454,7 @@ function downloadXLSX(){
   toast('Excel file downloaded.','success');
 }
 function downloadCSV(){
-  const data = JSON.parse(localStorage.getItem('surveyData')||'[]');
+  const data = JSON.parse(localStorage.getItem('surveyData_v2')||'[]');
   if(!data.length){ toast('No responses to download.','error'); return; }
   const ws = XLSX.utils.json_to_sheet(data);
   const csv = XLSX.utils.sheet_to_csv(ws);
@@ -466,7 +465,7 @@ function downloadCSV(){
 }
 function clearData(){
   if(confirm('Delete ALL collected responses? This cannot be undone.')){
-    localStorage.removeItem('surveyData');
+    localStorage.removeItem('surveyData_v2');
     renderDash();
     toast('All data cleared.','success');
   }
