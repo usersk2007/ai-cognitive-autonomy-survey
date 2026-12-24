@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Research Survey - Undergraduate Student Study</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
@@ -46,9 +47,6 @@ pointer-events:none;
 .card-title{font-size:1.25rem;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:12px;letter-spacing:-0.2px}
 .card-title i{color:var(--accent2)}
 .card-sub{color:var(--muted);font-size:0.9rem;margin-bottom:24px;line-height:1.6}
-.section-divider{display:flex;align-items:center;gap:12px;margin:30px 0 22px}
-.section-divider span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;font-size:0.95rem}
-.section-divider hr{flex:1;border:none;border-top:1px solid var(--border)}
 .field{margin-bottom:24px}
 .field label{display:flex;justify-content:space-between;align-items:center;font-size:0.92rem;font-weight:700;margin-bottom:10px;color:#e2e8f0}
 .field label .req{color:var(--red)}
@@ -203,7 +201,7 @@ footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;pa
   <!-- STEP 4: RESULTS -->
   <div class="card hidden step-enter" id="step4">
     <div class="card-title"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Thank You!</div>
-    <div class="card-sub">Your responses have been recorded successfully. You may now close this window. Your data has been saved securely.</div>
+    <div class="card-sub">Your responses have been recorded successfully. You may now close this window.</div>
     <p style="color:var(--muted);font-size:0.88rem;margin-top:16px">You may now close this window.</p>
   </div>
 
@@ -239,6 +237,18 @@ footer{text-align:center;color:var(--muted);font-size:0.82rem;margin-top:34px;pa
 </div>
 
 <script>
+// ============================================================
+// SUPABASE CONFIGURATION
+// Replace these with your actual Supabase project URL and anon key
+// Get them from: Supabase Dashboard > Settings > API
+// ============================================================
+const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const RESEARCHER_PIN = '3412';
+
+// Initialize Supabase client
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const aIds = ['AIBCO_1','AIBCO_2','AIBCO_3','AIBCO_4','AIBCO_5','AIBCO_6','AIBCO_7','AIBCO_8'];
 const bIds = [
  'CASE_1','CASE_2','CASE_3','CASE_4','CASE_5','CASE_6','CASE_7','CASE_8',
@@ -250,9 +260,6 @@ const bIds = [
 const reverseSet = new Set(['CASE_20','CASE_21','CASE_22','CASE_23','CASE_24']);
 
 const answers = {};
-
-// Clear legacy data storage key for a fresh start
-localStorage.removeItem('surveyData_v4');
 
 const bTextMap = {
 'CASE_1':'I think about the long-term consequences of my choices before making a final commitment.',
@@ -298,7 +305,6 @@ const aTextMap = {
 function renderItems(container, ids, textMap, prefix){
   const el = document.getElementById(container);
   ids.forEach((id,i)=>{
-    const rev = reverseSet.has(id);
     const div = document.createElement('div'); div.className='item-card fade-in';
     div.style.animationDelay = (i * 0.03) + 's';
     const visibleNum = prefix + (i+1);
@@ -360,53 +366,67 @@ function updateProgress(n){
 }
 
 function computeScores(){
-  // Section A subscale sums
   const dep = aIds.slice(0,4).map(id=>answers[id]).reduce((a,b)=>a+b,0);
   const aut = aIds.slice(4,8).map(id=>answers[id]).reduce((a,b)=>a+b,0);
   const aTotal = dep + aut;
-
-  // Section B subscale sums (raw)
-  const etRaw = bIds.slice(0,8).map(id=>answers[id]).reduce((a,b)=>a+b,0);      // CASE_1..8 Evaluative Thinking
-  const dmRaw = bIds.slice(8,14).map(id=>answers[id]).reduce((a,b)=>a+b,0);      // CASE_9..14 Decision Making
-  const voRaw = bIds.slice(14,19).map(id=>answers[id]).reduce((a,b)=>a+b,0);     // CASE_15..19 Voicing Opinions
-  const cvRaw = bIds.slice(19,24).map(id=>answers[id]).reduce((a,b)=>a+b,0);     // CASE_20..24 Comparative Validation (reverse-scored)
-  const saRaw = bIds.slice(24,27).map(id=>answers[id]).reduce((a,b)=>a+b,0);     // CASE_25..27 Self-Assessing
-
-  // Reverse-score Comparative Validation: 6 - raw for each item, then sum
+  const etRaw = bIds.slice(0,8).map(id=>answers[id]).reduce((a,b)=>a+b,0);
+  const dmRaw = bIds.slice(8,14).map(id=>answers[id]).reduce((a,b)=>a+b,0);
+  const voRaw = bIds.slice(14,19).map(id=>answers[id]).reduce((a,b)=>a+b,0);
+  const cvRaw = bIds.slice(19,24).map(id=>answers[id]).reduce((a,b)=>a+b,0);
+  const saRaw = bIds.slice(24,27).map(id=>answers[id]).reduce((a,b)=>a+b,0);
   const cvAdj = bIds.slice(19,24).map(id=> 6 - answers[id]).reduce((a,b)=>a+b,0);
-
   const bTotal = etRaw + dmRaw + voRaw + cvAdj + saRaw;
-
-  let band = 'Low';
-  if(bTotal>=100) band='High';
-  else if(bTotal>=63) band='Moderate';
-  return {dep,aut,aTotal,etRaw,dmRaw,voRaw,cvRaw,cvAdj,saRaw,bTotal,band};
+  return {dep,aut,aTotal,etRaw,dmRaw,voRaw,cvRaw,cvAdj,saRaw,bTotal};
 }
 
-function submitSurvey(){
+async function submitSurvey(){
   if(!validateSectionB()) return;
-  const s = computeScores();
-  const row = {
-    Timestamp: new Date().toISOString(),
-    Name: document.getElementById('name').value.trim(),
-    Age: document.getElementById('age').value,
-    Gender: document.querySelector('input[name="gender"]:checked').value,
-    Education_Level: document.getElementById('edu').value,
-    AI_Tool_Usage_Frequency: document.getElementById('aifreq').value,
-    SectionA_Total: s.aTotal,
-    SectionB_B1: s.etRaw,
-    SectionB_B2: s.dmRaw,
-    SectionB_B3: s.voRaw,
-    SectionB_B4: s.cvAdj,
-    SectionB_B5: s.saRaw,
-    SectionB_Total: s.bTotal
-  };
-  aIds.forEach((id,i)=>{ row['SectionA_'+(i+1)] = answers[id]; });
-  bIds.forEach((id,i)=>{ row['SectionB_'+(i+1)] = answers[id]; if(reverseSet.has(id)){ row['SectionB_'+(i+1)+'_adj'] = 6 - answers[id]; } });
-  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
-  data.push(row);
-  localStorage.setItem('surveyData_v4', JSON.stringify(data));
-  goStep(4);
+  const submitBtn = document.querySelector('#step3 .btn-primary');
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+  try {
+    const s = computeScores();
+    const sectionA = {
+      items: {},
+      total: s.aTotal
+    };
+    aIds.forEach(id => { sectionA.items[id] = answers[id]; });
+
+    const sectionB = {
+      items: {},
+      items_adj: {},
+      ET: s.etRaw,
+      DM: s.dmRaw,
+      VO: s.voRaw,
+      CV_raw: s.cvRaw,
+      CV_adj: s.cvAdj,
+      SA: s.saRaw,
+      total: s.bTotal
+    };
+    bIds.forEach(id => {
+      sectionB.items[id] = answers[id];
+      if (reverseSet.has(id)) sectionB.items_adj[id] = 6 - answers[id];
+    });
+
+    const { error } = await supabaseClient
+      .from('survey_responses')
+      .insert([{
+        initials: document.getElementById('name').value.trim(),
+        age: parseInt(document.getElementById('age').value),
+        gender: document.querySelector('input[name="gender"]:checked').value,
+        education_level: document.getElementById('edu').value,
+        ai_usage_frequency: document.getElementById('aifreq').value,
+        section_a: sectionA,
+        section_b: sectionB
+      }]);
+
+    if (error) throw error;
+    goStep(4);
+  } catch (e) {
+    toast('Error saving response: ' + (e.message || 'Unknown error'), 'error');
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Submit Survey';
+  }
 }
 
 function toast(msg,type){
@@ -419,57 +439,107 @@ function openDash(){ document.getElementById('pinModal').classList.add('show'); 
 function closeDash(){ document.getElementById('dashModal').classList.remove('show'); }
 function checkPin(){
   const pin = document.getElementById('pinInput').value;
-  if(pin==='3412'){
+  if(pin===RESEARCHER_PIN){
     document.getElementById('pinModal').classList.remove('show');
     renderDash();
     document.getElementById('dashModal').classList.add('show');
   } else { toast('Incorrect PIN.','error'); }
 }
-function renderDash(){
-  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
+
+async function renderDash(){
   const el = document.getElementById('dashContent');
-  let html = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-    <button class="btn btn-success" onclick="downloadXLSX()"><i class="fa-solid fa-file-excel"></i> Download Excel (.xlsx)</button>
-    <button class="btn btn-outline" onclick="downloadCSV()"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
-    <button class="btn btn-danger" onclick="clearData()"><i class="fa-solid fa-trash"></i> Clear Data</button>
-  </div>
-  <div style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Live response counter: <strong style="color:var(--accent2)">${data.length}</strong></div>`;
-  if(!data.length){ html += '<p style="color:var(--muted)">No responses collected yet.</p>'; }
-  else {
+  el.innerHTML = '<p style="color:var(--muted)">Loading responses...</p>';
+  try {
+    const { data, error } = await supabaseClient
+      .from('survey_responses')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      el.innerHTML = '<p style="color:var(--muted)">No responses collected yet.</p>';
+      return;
+    }
+
+    let html = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <button class="btn btn-success" onclick="downloadXLSX()"><i class="fa-solid fa-file-excel"></i> Download Excel (.xlsx)</button>
+      <button class="btn btn-outline" onclick="downloadCSV()"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+    </div>
+    <div style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Live response counter: <strong style="color:var(--accent2)">${data.length}</strong></div>`;
     html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th><th>SectionB Total</th></tr></thead><tbody>`;
     data.forEach((r,i)=>{
-      html += `<tr><td>${i+1}</td><td>${r.Name}</td><td>${r.Age}</td><td>${r.Gender}</td><td>${r.Education_Level}</td><td>${r.AI_Tool_Usage_Frequency}</td><td>${r.SectionA_Total}</td><td>${r.SectionB_B1}</td><td>${r.SectionB_B2}</td><td>${r.SectionB_B3}</td><td>${r.SectionB_B4}</td><td>${r.SectionB_B5}</td><td>${r.SectionB_Total}</td></tr>`;
+      html += `<tr><td>${i+1}</td><td>${r.initials}</td><td>${r.age}</td><td>${r.gender}</td><td>${r.education_level}</td><td>${r.ai_usage_frequency}</td><td>${r.section_a?.total||''}</td><td>${r.section_b?.ET||''}</td><td>${r.section_b?.DM||''}</td><td>${r.section_b?.VO||''}</td><td>${r.section_b?.CV_adj||''}</td><td>${r.section_b?.SA||''}</td><td>${r.section_b?.total||''}</td></tr>`;
     });
     html += '</tbody></table></div>';
+    el.innerHTML = html;
+
+    // Store data globally for download
+    window._surveyData = data;
+  } catch (e) {
+    el.innerHTML = '<p style="color:var(--red)">Error loading data: ' + (e.message || 'Unknown error') + '</p>';
   }
-  el.innerHTML = html;
 }
+
+function flattenData(data) {
+  return data.map(r => {
+    const row = {
+      Timestamp: r.created_at,
+      Name: r.initials,
+      Age: r.age,
+      Gender: r.gender,
+      Education_Level: r.education_level,
+      AI_Tool_Usage_Frequency: r.ai_usage_frequency,
+      SectionA_Total: r.section_a?.total
+    };
+    // Section A individual items
+    const sa = r.section_a?.items || {};
+    aIds.forEach((id, i) => { row['SectionA_' + (i+1)] = sa[id]; });
+
+    // Section B subscales
+    const sb = r.section_b || {};
+    row['SectionB_B1'] = sb.ET;
+    row['SectionB_B2'] = sb.DM;
+    row['SectionB_B3'] = sb.VO;
+    row['SectionB_B4'] = sb.CV_adj;
+    row['SectionB_B5'] = sb.SA;
+    row['SectionB_Total'] = sb.total;
+
+    // Section B individual items
+    const sbItems = sb.items || {};
+    bIds.forEach((id, i) => { row['SectionB_' + (i+1)] = sbItems[id]; });
+
+    // Reverse-scored adjusted items
+    const sbAdj = sb.items_adj || {};
+    Object.keys(sbAdj).forEach(id => {
+      const idx = bIds.indexOf(id);
+      if (idx >= 0) row['SectionB_' + (idx+1) + '_adj'] = sbAdj[id];
+    });
+
+    return row;
+  });
+}
+
 function downloadXLSX(){
-  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
-  if(!data.length){ toast('No responses to download.','error'); return; }
-  const ws = XLSX.utils.json_to_sheet(data);
+  if (!window._surveyData || !window._surveyData.length){ toast('No responses to download.','error'); return; }
+  const flat = flattenData(window._surveyData);
+  const ws = XLSX.utils.json_to_sheet(flat);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Responses');
   XLSX.writeFile(wb, 'Research_Survey_Responses.xlsx');
   toast('Excel file downloaded.','success');
 }
 function downloadCSV(){
-  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
-  if(!data.length){ toast('No responses to download.','error'); return; }
-  const ws = XLSX.utils.json_to_sheet(data);
+  if (!window._surveyData || !window._surveyData.length){ toast('No responses to download.','error'); return; }
+  const flat = flattenData(window._surveyData);
+  const ws = XLSX.utils.json_to_sheet(flat);
   const csv = XLSX.utils.sheet_to_csv(ws);
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='Research_Survey_Responses.csv'; a.click();
   URL.revokeObjectURL(a.href);
   toast('CSV file downloaded.','success');
 }
-function clearData(){
-  if(confirm('Delete ALL collected responses? This cannot be undone.')){
-    localStorage.removeItem('surveyData_v4');
-    renderDash();
-    toast('All data cleared.','success');
-  }
-}
+
 document.getElementById('pinInput').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPin(); });
 </script>
 </body>
