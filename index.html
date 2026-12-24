@@ -451,9 +451,7 @@ async function renderDash(){
   el.innerHTML = '<p style="color:var(--muted)">Loading responses...</p>';
   try {
     const { data, error } = await supabaseClient
-      .from('survey_responses')
-      .select('*')
-      .order('created_at', { ascending: false });
+      .rpc('get_survey_responses', { researcher_pin: RESEARCHER_PIN });
 
     if (error) throw error;
 
