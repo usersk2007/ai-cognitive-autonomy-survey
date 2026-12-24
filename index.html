@@ -252,7 +252,7 @@ const reverseSet = new Set(['CASE_20','CASE_21','CASE_22','CASE_23','CASE_24']);
 const answers = {};
 
 // Clear legacy data storage key for a fresh start
-localStorage.removeItem('surveyData_v3');
+localStorage.removeItem('surveyData_v4');
 
 const bTextMap = {
 'CASE_1':'I think about the long-term consequences of my choices before making a final commitment.',
@@ -402,10 +402,10 @@ function submitSurvey(){
     SectionB_Total: s.bTotal
   };
   aIds.forEach((id,i)=>{ row['SectionA_'+(i+1)] = answers[id]; });
-  bIds.forEach((id,i)=>{ row['SectionB_'+(i+1)] = answers[id]; });
-  const data = JSON.parse(localStorage.getItem('surveyData_v3')||'[]');
+  bIds.forEach((id,i)=>{ row['SectionB_'+(i+1)] = answers[id]; if(reverseSet.has(id)){ row['SectionB_'+(i+1)+'_adj'] = 6 - answers[id]; } });
+  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
   data.push(row);
-  localStorage.setItem('surveyData_v3', JSON.stringify(data));
+  localStorage.setItem('surveyData_v4', JSON.stringify(data));
   goStep(4);
 }
 
@@ -426,7 +426,7 @@ function checkPin(){
   } else { toast('Incorrect PIN.','error'); }
 }
 function renderDash(){
-  const data = JSON.parse(localStorage.getItem('surveyData_v3')||'[]');
+  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
   const el = document.getElementById('dashContent');
   let html = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
     <button class="btn btn-success" onclick="downloadXLSX()"><i class="fa-solid fa-file-excel"></i> Download Excel (.xlsx)</button>
@@ -445,7 +445,7 @@ function renderDash(){
   el.innerHTML = html;
 }
 function downloadXLSX(){
-  const data = JSON.parse(localStorage.getItem('surveyData_v3')||'[]');
+  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
   if(!data.length){ toast('No responses to download.','error'); return; }
   const ws = XLSX.utils.json_to_sheet(data);
   const wb = XLSX.utils.book_new();
@@ -454,7 +454,7 @@ function downloadXLSX(){
   toast('Excel file downloaded.','success');
 }
 function downloadCSV(){
-  const data = JSON.parse(localStorage.getItem('surveyData_v3')||'[]');
+  const data = JSON.parse(localStorage.getItem('surveyData_v4')||'[]');
   if(!data.length){ toast('No responses to download.','error'); return; }
   const ws = XLSX.utils.json_to_sheet(data);
   const csv = XLSX.utils.sheet_to_csv(ws);
@@ -465,7 +465,7 @@ function downloadCSV(){
 }
 function clearData(){
   if(confirm('Delete ALL collected responses? This cannot be undone.')){
-    localStorage.removeItem('surveyData_v3');
+    localStorage.removeItem('surveyData_v4');
     renderDash();
     toast('All data cleared.','success');
   }
