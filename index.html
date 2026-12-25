@@ -436,19 +436,23 @@ function toast(msg,type){
 }
 
 function openDash(){ document.getElementById('pinModal').classList.add('show'); document.getElementById('pinInput').value=''; setTimeout(()=>document.getElementById('pinInput').focus(),100); }
-function closeDash(){ document.getElementById('dashModal').classList.remove('show'); }
+function closeDash(){ document.getElementById('dashModal').classList.remove('show'); if(window._dashInterval){ clearInterval(window._dashInterval); window._dashInterval=null; } }
 function checkPin(){
   const pin = document.getElementById('pinInput').value;
   if(pin===RESEARCHER_PIN){
     document.getElementById('pinModal').classList.remove('show');
     renderDash();
     document.getElementById('dashModal').classList.add('show');
+    if(window._dashInterval){ clearInterval(window._dashInterval); }
+    window._dashInterval = setInterval(renderDash, 5000);
   } else { toast('Incorrect PIN.','error'); }
 }
 
 async function renderDash(){
   const el = document.getElementById('dashContent');
-  el.innerHTML = '<p style="color:var(--muted)">Loading responses...</p>';
+  if(!el.innerHTML || el.innerHTML.indexOf('Loading')!==-1){
+    el.innerHTML = '<p style="color:var(--muted)">Loading responses...</p>';
+  }
   try {
     const { data, error } = await supabaseClient
       .rpc('get_survey_responses', { researcher_pin: RESEARCHER_PIN });
