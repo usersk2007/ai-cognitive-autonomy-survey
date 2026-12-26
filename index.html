@@ -450,6 +450,8 @@ function checkPin(){
 
 async function renderDash(){
   const el = document.getElementById('dashContent');
+  const wrap = el.querySelector('.dash-scroll-wrap');
+  const scrollPos = wrap ? wrap.scrollTop : 0;
   if(!el.innerHTML || el.innerHTML.indexOf('Loading')!==-1){
     el.innerHTML = '<p style="color:var(--muted)">Loading responses...</p>';
   }
@@ -459,25 +461,48 @@ async function renderDash(){
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      el.innerHTML = '<p style="color:var(--muted)">No responses collected yet.</p>';
+    const count = data ? data.length : 0;
+
+    // Skip re-render if nothing new since last fetch (avoids flicker/lag)
+    if (window._dashLastData && count === window._dashLastData.length &&
+        window._dashLastData.length > 0 &&
+        window._dashLastData[count-1]?.created_at === data[count-1].created_at) {
+      // update counter silently
+      const counterEl = el.querySelector('.live-counter');
+      if(counterEl) counterEl.textContent = count;
       return;
     }
 
+    if (!data || data.length === 0) {
+      el.innerHTML = '<p style="color:var(--muted)">No responses collected yet.</p>';
+      window._dashLastData = data || [];
+      return;
+    }
+
+    window._dashLastData = data;
+    window._surveyData = data;
+
+    const counterHtml = `<div style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Live response counter: <strong class="live-counter" style="color:var(--accent2)">${count}</strong></div>`;
     let html = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
       <button class="btn btn-success" onclick="downloadXLSX()"><i class="fa-solid fa-file-excel"></i> Download Excel (.xlsx)</button>
       <button class="btn btn-outline" onclick="downloadCSV()"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
     </div>
-    <div style="color:var(--muted);font-size:0.88rem;margin-bottom:12px">Live response counter: <strong style="color:var(--accent2)">${data.length}</strong></div>`;
-    html += `<div style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th><th>SectionB Total</th></tr></thead><tbody>`;
+    ${counterHtml}
+    <div class="dash-scroll-wrap" style="overflow:auto;max-height:520px"><table class="dash-table"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Education</th><th>AI Use</th><th>SectionA Total</th><th>B1</th><th>B2</th><th>B3</th><th>B4</th><th>B5</th><th>SectionB Total</th></tr></thead><tbody>`;
     data.forEach((r,i)=>{
       html += `<tr><td>${i+1}</td><td>${r.initials}</td><td>${r.age}</td><td>${r.gender}</td><td>${r.education_level}</td><td>${r.ai_usage_frequency}</td><td>${r.section_a?.total||''}</td><td>${r.section_b?.ET||''}</td><td>${r.section_b?.DM||''}</td><td>${r.section_b?.VO||''}</td><td>${r.section_b?.CV_adj||''}</td><td>${r.section_b?.SA||''}</td><td>${r.section_b?.total||''}</td></tr>`;
     });
     html += '</tbody></table></div>';
-    el.innerHTML = html;
 
-    // Store data globally for download
-    window._surveyData = data;
+    if(wrap){
+      // restore scroll if we had content before
+      const wasScrolled = scrollPos > 0;
+      el.innerHTML = html;
+      const newWrap = el.querySelector('.dash-scroll-wrap');
+      if(wasScrolled && newWrap) newWrap.scrollTop = scrollPos;
+    } else {
+      el.innerHTML = html;
+    }
   } catch (e) {
     el.innerHTML = '<p style="color:var(--red)">Error loading data: ' + (e.message || 'Unknown error') + '</p>';
   }
